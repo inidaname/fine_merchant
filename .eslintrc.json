@@ -1,0 +1,90 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "next/typescript",
+    "plugin:eslint-plugin-next-on-pages/recommended"
+  ],
+  "plugins": [
+    "import",
+    "eslint-plugin-next-on-pages"
+  ],
+  "rules": {
+    "sort-imports": [
+      "error",
+      {
+        "ignoreCase": true,
+        "ignoreDeclarationSort": true
+      }
+    ],
+    "import/order": [
+      "error",
+      {
+        "groups": [
+          [
+            "external",
+            "builtin"
+          ],
+          [
+            "internal",
+            "parent"
+          ],
+          [
+            "sibling"
+          ]
+        ],
+        "pathGroups": [
+          {
+            "pattern": "react",
+            "group": "external",
+            "position": "before"
+          },
+          {
+            "pattern": "@app",
+            "group": "internal"
+          },
+          {
+            "pattern": "@components",
+            "group": "internal"
+          },
+          {
+            "pattern": "@constant",
+            "group": "internal"
+          },
+          {
+            "pattern": "@helpers",
+            "group": "internal"
+          },
+          {
+            "pattern": "@hooks",
+            "group": "internal"
+          },
+          {
+            "pattern": "@lang",
+            "group": "internal"
+          },
+          {
+            "pattern": "@pages",
+            "group": "internal"
+          },
+          {
+            "pattern": "@provider",
+            "group": "internal"
+          },
+          {
+            "pattern": "@templates",
+            "group": "internal"
+          }
+        ],
+        "pathGroupsExcludedImportTypes": [
+          "internal",
+          "react"
+        ],
+        "newlines-between": "always",
+        "alphabetize": {
+          "caseInsensitive": true,
+          "order": "asc"
+        }
+      }
+    ]
+  }
+}
